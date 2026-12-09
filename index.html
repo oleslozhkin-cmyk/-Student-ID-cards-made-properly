@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student ID Card Generator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 data-i18n="title">Student ID Card Generator</h1>
+  <p class="sub" data-i18n="sub">The card updates live. Export is a 300 DPI PNG at CR80 (85.6 × 54 mm).</p>
+</header>
+
+<main>
+  <form id="form" class="panel" autocomplete="off">
+    <label><span data-i18n="fLang">Language</span>
+      <select id="lang">
+        <option value="en" selected>English</option>
+        <option value="ru">Русский</option>
+        <option value="es">Español</option>
+        <option value="de">Deutsch</option>
+      </select>
+    </label>
+    <label><span data-i18n="fName">Full name</span> <input id="name" placeholder="Jane A. Doe"></label>
+    <label><span data-i18n="fId">ID number</span> <input id="id" placeholder="STU-2026-00417"></label>
+    <label><span data-i18n="fProgram">Program</span> <input id="program" placeholder="Applied Computer Science"></label>
+    <label><span data-i18n="fYear">Year / academic year</span> <input id="year" placeholder="Year 2 · 2026/27"></label>
+    <label><span data-i18n="fUntil">Valid until</span> <input id="until" type="date"></label>
+    <label><span data-i18n="fSchool">Institution</span> <input id="school" value="Northgate University"></label>
+    <label><span data-i18n="fColor">Accent colour</span> <input id="color" type="color" value="#1e3a8a"></label>
+    <label><span data-i18n="fPhoto">Photo</span> <input id="photo" type="file" accept="image/*"></label>
+    <div class="row">
+      <button type="button" id="dlFront" data-i18n="bFront">Download front</button>
+      <button type="button" id="dlBack" data-i18n="bBack">Download back</button>
+      <button type="reset" id="reset" class="ghost" data-i18n="bReset">Reset</button>
+    </div>
+  </form>
+
+  <section class="preview">
+    <canvas id="front" width="1011" height="638"></canvas>
+    <canvas id="back" width="1011" height="638"></canvas>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
